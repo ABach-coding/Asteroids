@@ -14,10 +14,10 @@ class Asteroid(CircleShape):
     def update(self, time_delay: float) -> None:
         self.position += self.velocity * time_delay
 
-    def split(self):
+    def split(self) -> int:
         self.kill()
         if self.radius <= ASTEROID_MIN_RADIUS:
-            return
+            return 300
         log_event("asteroid_split")
         split_angle = random.uniform(20, 50)
         speed_up = 1.2
@@ -28,3 +28,5 @@ class Asteroid(CircleShape):
         first_new_asteroid.velocity = upper_velocity
         second_new_asteroid = Asteroid(self.position.x, self.position.y, new_radius)
         second_new_asteroid.velocity = lower_velocity
+        # returns the score for hitting that asteroid,the bigger the asteroid, the lower the score for hitting it
+        return 400 - (self.radius // ASTEROID_MIN_RADIUS) * 100 
